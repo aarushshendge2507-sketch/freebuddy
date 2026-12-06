@@ -1,0 +1,25 @@
+freebuddy/
+│
+├── index.html
+├── manifest.json
+├── sw.js
+├── README.md
+│
+├── assets/
+│   ├── logo.svg
+│   ├── favicon.png
+│   └── icons/
+│       ├── icon-192.png
+│       └── icon-512.png
+│
+├── css/
+│   ├── style.css
+│   ├── themes.css
+│   └── responsive.css
+│
+└── js/
+    ├── app.js
+    ├── word-counter.js
+    ├── text-converter.js
+    ├── password-generator.js
+    └── calculator.js
