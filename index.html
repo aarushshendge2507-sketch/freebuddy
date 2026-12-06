@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeBuddy - Free Online Tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
+header{background:#111d32;color:white;padding:24px 8%;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0;color:#70e1c0}
+.hero{text-align:center;padding:65px 20px;background:#162641;color:white}
+.hero h1{font-size:38px;margin:0 0 14px}
+.hero p{color:#c6d4e8}
+main{max-width:950px;margin:35px auto;padding:0 18px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:white;padding:22px;border-radius:15px;box-shadow:0 4px 18px #17203312}
+.card h3{margin-top:0}
+textarea,input{width:100%;padding:12px;border:1px solid #ccd5e1;border-radius:8px;margin:8px 0;font-size:15px}
+button{background:#087f68;color:white;border:0;padding:11px 16px;border-radius:8px;cursor:pointer;margin:4px 2px}
+button:hover{background:#066451}
+.result{font-size:14px;color:#087f68;min-height:20px}
+footer{text-align:center;padding:30px;color:#69778a}
+</style>
+</head>
+<body>
+<header>
+<h2>✦ FreeBuddy</h2>
+<span>Free Online Tools</span>
+</header>
+<section class="hero">
+<h1>Free tools. Less work.</h1>
+<p>Simple, useful tools for everyone. Completely free to use.</p>
+</section>
+<main>
+<h2>Explore our tools</h2>
+<div class="tools">
+<section class="card">
+<h3>📝 Word Counter</h3>
+<textarea id="words" placeholder="Type or paste your text..." oninput="countWords()"></textarea>
+<div class="result" id="wordResult">Words: 0 | Characters: 0</div>
+</section>
+<section class="card">
+<h3>🔤 Text Converter</h3>
+<textarea id="convert" placeholder="Enter your text..."></textarea>
+<button onclick="convertText('upper')">UPPERCASE</button>
+<button onclick="convertText('lower')">lowercase</button>
+<button onclick="convertText('title')">Title Case</button>
+<div class="result" id="convertResult"></div>
+</section>
+<section class="card">
+<h3>🔐 Password Generator</h3>
+<input id="length" type="number" min="8" max="64" value="16" placeholder="Password length">
+<button onclick="generatePassword()">Generate Password</button>
+<input id="password" readonly placeholder="Your password appears here">
+<button onclick="copyPassword()">Copy Password</button>
+<div class="result" id="passResult"></div>
+</section>
+<section class="card">
+<h3>🧮 Simple Calculator</h3>
+<input id="num1" type="number" placeholder="First number">
+<input id="num2" type="number" placeholder="Second number">
+<button onclick="calculate('+')">+</button>
+<button onclick="calculate('-')">−</button>
+<button onclick="calculate('*')">×</button>
+<button onclick="calculate('/')">÷</button>
+<div class="result" id="calcResult"></div>
+</section>
+</div>
+</main>
+<footer>© 2026 FreeBuddy. Free tools for everyone.</footer>
+<script>
+function countWords(){
+const t=document.getElementById('words').value;
+const w=t.trim()?t.trim().split(/\s+/).length:0;
+document.getElementById('wordResult').textContent=
+'Words: '+w+' | Characters: '+t.length;
+}
+function convertText(type){
+let t=document.getElementById('convert').value;
+if(type==='upper')t=t.toUpperCase();
+if(type==='lower')t=t.toLowerCase();
+if(type==='title')t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+document.getElementById('convert').value=t;
+document.getElementById('convertResult').textContent='Converted!';
+}
+function generatePassword(){
+const len=Math.min(64,Math.max(8,Number(document.getElementById('length').value)||16));
+const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+const random=new Uint32Array(len);
+crypto.getRandomValues(random);
+let p='';
+for(let n of random)p+=chars[n%chars.length];
+document.getElementById('password').value=p;
+document.getElementById('passResult').textContent='Password generated!';
+}
+function copyPassword(){
+const p=document.getElementById('password');
+if(!p.value)return;
+navigator.clipboard.writeText(p.value).then(()=>{
+document.getElementById('passResult').textContent='Copied!';
+}).catch(()=>{
+p.select();
+document.execCommand('copy');
+document.getElementById('passResult').textContent='Copied!';
+});
+}
+function calculate(op){
+const a=Number(document.getElementById('num1').value);
+const b=Number(document.getElementById('num2').value);
+if(document.getElementById('num1').value===''||document.getElementById('num2').value===''||(op==='/'&&b===0)){
+document.getElementById('calcResult').textContent='Enter valid numbers.';
+return;
+}
+let r=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b;
+document.getElementById('calcResult').textContent='Result: '+r;
+}
+</script>
+</body>
+</html>
